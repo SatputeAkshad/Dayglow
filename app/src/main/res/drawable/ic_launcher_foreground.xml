@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- mint sun glowing over a horizon -->
+    <path
+        android:fillColor="#FF7CF2CF"
+        android:pathData="M36,64a18,18 0,0 1,36 0z" />
+    <path
+        android:fillColor="#FFF2F4F3"
+        android:pathData="M28,68h52v3h-52z" />
+    <path
+        android:fillColor="#667CF2CF"
+        android:pathData="M38,75h32v3h-32z" />
+</vector>
