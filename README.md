@@ -2,6 +2,12 @@
 
 One calm view of your day. Theme: Obsidian Glass and Bento (OLED dark, glass surfaces, bento tiles, mint accent). Native Android (Kotlin, Jetpack Compose, Material 3, Room). Offline-first: all data stays on the device.
 
+## Views
+
+![Dayglow views: Today, Tasks, Upcoming, Review and the add/edit sheet](docs/screens.png)
+
+*Design preview rendered from `docs/screens.html` with sample data. It is a mockup of the app's layout and colors, not a device screenshot.*
+
 ## Screens
 - **Today**: greeting, quick-add field, top three priorities, other tasks due, tasks done today
 - **Tasks**: every task, filtered by Open / Done / All

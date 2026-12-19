@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Dayglow screens</title>
+<style>
+body{margin:0;background:#0d0f11;font-family:Segoe UI,Roboto,Arial,sans-serif;padding:28px 24px}
+.row{display:flex;gap:24px;justify-content:center}
+.cell{text-align:center}
+.cap{font-size:15px;font-weight:600;margin:0 0 12px;color:#F2F4F3}
+.ph{width:300px;background:#08090B;border:6px solid #2a2c30;border-radius:32px;overflow:hidden;color:#F2F4F3;position:relative;text-align:left;height:610px}
+.in{padding:18px 16px 0}
+.sub{font-size:12px;color:#8C938F;margin:14px 0 0 2px}
+.ttl{font-size:27px;font-weight:600;letter-spacing:-.8px;margin:0 0 12px 2px;line-height:1.15}
+.gl{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:20px}
+.inp{padding:11px 14px;font-size:13px;color:#8C938F;display:flex;justify-content:space-between}
+.lab{font-size:10px;letter-spacing:.7px;color:#8C938F;text-transform:uppercase}
+.big{font-size:28px;font-weight:600;letter-spacing:-.8px;line-height:1.1}
+.sec{font-size:10px;letter-spacing:.7px;color:#8C938F;margin:14px 0 6px 3px;text-transform:uppercase}
+.t{padding:10px 12px;display:flex;align-items:center;gap:11px;margin:5px 0;border-radius:16px}
+.c{width:20px;height:20px;border-radius:50%;border:2px solid #5B625E;flex:none;display:flex;align-items:center;justify-content:center;font-size:12px;color:#00281E;box-sizing:border-box}
+.c.d{background:#7CF2CF;border-color:#7CF2CF}
+.tt{font-size:13px;line-height:1.3}
+.dd{font-size:11px;color:#8C938F}
+.dot{width:7px;height:7px;border-radius:50%;margin-left:auto;flex:none}
+.nav{display:flex;justify-content:space-around;background:#0D0F11;border-top:1px solid rgba(255,255,255,.08);padding:10px 0 14px;font-size:11px;color:#8C938F;position:absolute;bottom:0;left:0;right:0}
+.nav div{text-align:center;width:25%}
+.nav .on{color:#7CF2CF;font-weight:600}
+.fab{position:absolute;right:14px;bottom:70px;width:46px;height:46px;border-radius:16px;background:#7CF2CF;color:#00281E;display:flex;align-items:center;justify-content:center;font-size:26px}
+.bar{height:6px;border-radius:3px;background:rgba(255,255,255,.12);margin-top:10px}
+.bar div{height:6px;border-radius:3px;background:#7CF2CF;width:40%}
+.btn{font-size:12px;color:#7CF2CF;margin-left:auto}
+.chip{display:inline-block;font-size:12px;padding:6px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.18);color:#8C938F;margin-right:6px}
+.chip.on{background:#173B31;color:#7CF2CF;border-color:#173B31}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#14171A;border-radius:28px 28px 0 0;padding:18px 16px 20px;border-top:1px solid rgba(255,255,255,.1)}
+.fld{border:1px solid #5B625E;border-radius:12px;padding:10px 12px;font-size:13px;margin-top:10px}
+.dim{opacity:.35}
+</style></head><body><div class="row">
+
+<div class="cell"><p class="cap">Today</p><div class="ph"><div class="in">
+<div class="sub">Saturday, 19 December</div><div class="ttl">Good morning</div>
+<div class="gl inp"><span>Add a task for today</span><span>+</span></div>
+<div class="gl" style="padding:14px;margin-top:12px"><div class="lab">Today's progress</div><div style="margin-top:6px"><span class="big" style="color:#7CF2CF">2</span><span style="font-size:13px;color:#8C938F"> / 5 done</span></div><div class="bar"><div></div></div></div>
+<div style="display:flex;gap:10px;margin-top:10px"><div class="gl" style="padding:14px;flex:1"><div class="lab">Still due</div><div class="big" style="margin-top:6px">3</div></div><div class="gl" style="padding:14px;flex:1"><div class="lab">Overdue</div><div class="big" style="margin-top:6px;color:#FF7A7A">1</div></div></div>
+<div class="sec">Top priorities</div>
+<div class="gl t"><div class="c"></div><div><div class="tt">Finish BCA assignment</div><div class="dd">Today</div></div><div class="dot" style="background:#D9534F"></div></div>
+<div class="gl t"><div class="c"></div><div><div class="tt">Call the bank</div><div class="dd" style="color:#FF7A7A">Overdue · Yesterday</div></div><div class="dot" style="background:#E8A33D"></div></div>
+</div><div class="fab">+</div>
+<div class="nav"><div class="on">Today</div><div>Tasks</div><div>Upcoming</div><div>Review</div></div></div></div>
+
+<div class="cell"><p class="cap">Tasks</p><div class="ph"><div class="in">
+<div class="sub">5 open</div><div class="ttl">Tasks</div>
+<div><span class="chip on">Open</span><span class="chip">Done</span><span class="chip">All</span></div>
+<div class="gl t" style="margin-top:12px"><div class="c"></div><div><div class="tt">Finish BCA assignment</div><div class="dd">Today</div></div><div class="dot" style="background:#D9534F"></div></div>
+<div class="gl t"><div class="c"></div><div><div class="tt">Call the bank</div><div class="dd" style="color:#FF7A7A">Overdue · Yesterday</div></div><div class="dot" style="background:#E8A33D"></div></div>
+<div class="gl t"><div class="c"></div><div><div class="tt">Buy groceries</div><div class="dd">Tomorrow</div></div><div class="dot" style="background:#6B8FAE"></div></div>
+<div class="gl t"><div class="c"></div><div><div class="tt">Read chapter 4</div><div class="dd">Mon, 21 Dec</div></div></div>
+<div class="gl t"><div class="c"></div><div class="tt">Ideas for side project</div></div>
+</div><div class="fab">+</div>
+<div class="nav"><div>Today</div><div class="on">Tasks</div><div>Upcoming</div><div>Review</div></div></div></div>
+
+<div class="cell"><p class="cap">Upcoming</p><div class="ph"><div class="in">
+<div class="sub">Deadlines and dates</div><div class="ttl">Upcoming</div>
+<div class="sec" style="margin-top:6px">Overdue</div>
+<div class="gl t"><div class="c"></div><div><div class="tt">Call the bank</div><div class="dd" style="color:#FF7A7A">Overdue · Yesterday</div></div></div>
+<div class="sec">Today · Saturday, 19 December</div>
+<div class="gl t"><div class="c"></div><div class="tt">Finish BCA assignment</div><div class="dot" style="background:#D9534F"></div></div>
+<div class="sec">Tomorrow · Sunday, 20 December</div>
+<div class="gl t"><div class="c"></div><div class="tt">Buy groceries</div></div>
+<div class="sec">Mon, 21 Dec · Monday, 21 December</div>
+<div class="gl t"><div class="c"></div><div class="tt">Read chapter 4</div></div>
+</div><div class="fab">+</div>
+<div class="nav"><div>Today</div><div>Tasks</div><div class="on">Upcoming</div><div>Review</div></div></div></div>
+
+<div class="cell"><p class="cap">Review</p><div class="ph"><div class="in">
+<div class="sub">Saturday, 19 December</div><div class="ttl">Daily review</div>
+<div style="font-size:13px;color:#8C938F;margin-left:2px">2 completed · 3 still open</div>
+<div class="sec">Completed</div>
+<div class="gl t"><div class="c d">✓</div><div class="tt" style="text-decoration:line-through;color:#8C938F">Morning workout</div></div>
+<div class="sec">Still open</div>
+<div class="gl t"><div class="c"></div><div class="tt">Finish BCA assignment</div><div class="btn">Tomorrow</div></div>
+<div class="gl t"><div class="c"></div><div class="tt">Call the bank</div><div class="btn">Tomorrow</div></div>
+<div class="sec">Reflection</div>
+<div class="gl inp" style="height:56px"><span>How did today go?</span></div>
+<div style="margin-top:10px;display:inline-block;background:#7CF2CF;color:#00281E;font-size:13px;font-weight:600;padding:8px 16px;border-radius:20px">Save reflection</div>
+</div>
+<div class="nav"><div>Today</div><div>Tasks</div><div>Upcoming</div><div class="on">Review</div></div></div></div>
+
+<div class="cell"><p class="cap">Add / edit task</p><div class="ph"><div class="in dim">
+<div class="sub">Saturday, 19 December</div><div class="ttl">Good morning</div>
+<div class="gl inp"><span>Add a task for today</span><span>+</span></div>
+<div class="gl t" style="margin-top:14px"><div class="c"></div><div class="tt">Finish BCA assignment</div></div>
+</div>
+<div class="sheet">
+<div style="font-size:20px;font-weight:600;margin-bottom:4px">New task</div>
+<div class="fld"><span style="color:#8C938F;font-size:11px;display:block">What needs doing?</span>Study for exam</div>
+<div class="fld" style="height:46px;color:#8C938F">Notes (optional)</div>
+<div class="lab" style="margin:12px 0 6px">Due</div>
+<div><span class="chip on">Today</span><span class="chip">Tomorrow</span><span class="chip">Pick date</span></div>
+<div class="lab" style="margin:12px 0 6px">Priority</div>
+<div><span class="chip">None</span><span class="chip">Low</span><span class="chip">Medium</span><span class="chip on">High</span></div>
+<div style="display:flex;justify-content:space-between;align-items:center;margin-top:16px"><span style="color:#8C938F;font-size:13px">Cancel</span><span style="background:#7CF2CF;color:#00281E;font-size:13px;font-weight:600;padding:9px 20px;border-radius:20px">Save</span></div>
+</div></div></div>
+
+</div></body></html>
