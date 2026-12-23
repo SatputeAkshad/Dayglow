@@ -1,6 +1,13 @@
 package com.daytoday.dayglow.ui
 
-import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.ui.semantics.Role
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -15,9 +22,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.foundation.border
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -34,16 +39,17 @@ import com.daytoday.dayglow.data.Task
 @Composable
 fun SectionHeader(text: String, modifier: Modifier = Modifier) {
     Text(
-        text = text.uppercase(),
+        text = text,
         style = MaterialTheme.typography.labelMedium,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
-        modifier = modifier.padding(start = 4.dp, top = 20.dp, bottom = 8.dp),
+        modifier = modifier.padding(top = 24.dp, bottom = 4.dp),
     )
 }
 
+/** Every screen's title sits on the horizon line, with the sun just rising over it. */
 @Composable
 fun ScreenTitle(title: String, subtitle: String? = null) {
-    Column(Modifier.padding(start = 4.dp, top = 24.dp, bottom = 4.dp)) {
+    Column(Modifier.padding(top = 24.dp, bottom = 8.dp)) {
         if (subtitle != null) {
             Text(
                 subtitle,
@@ -52,6 +58,11 @@ fun ScreenTitle(title: String, subtitle: String? = null) {
             )
         }
         Text(title, style = MaterialTheme.typography.headlineLarge)
+        Canvas(Modifier.fillMaxWidth().padding(top = 8.dp).height(10.dp)) {
+            val r = 8.dp.toPx()
+            drawArc(Horizon.Sun, 180f, 180f, true, Offset(size.width - r * 3, size.height - r), Size(r * 2, r * 2))
+            drawLine(Horizon.Text, Offset(0f, size.height), Offset(size.width, size.height), 1.5.dp.toPx())
+        }
     }
 }
 
@@ -74,92 +85,28 @@ fun EmptyState(title: String, body: String, modifier: Modifier = Modifier) {
     }
 }
 
-/** A round check control: outlined when open, filled with a tick when done. */
+/** A round check control with a 40dp touch target. */
 @Composable
-fun CheckCircle(done: Boolean, onClick: () -> Unit) {
-    val primary = MaterialTheme.colorScheme.primary
+fun CheckCircle(done: Boolean, label: String, onClick: () -> Unit) {
     Box(
         modifier = Modifier
-            .size(26.dp)
+            .size(40.dp)
             .clip(CircleShape)
-            .then(
-                if (done) Modifier.background(primary)
-                else Modifier.border(2.dp, MaterialTheme.colorScheme.outline, CircleShape)
-            )
-            .clickable(onClick = onClick),
+            .toggleable(value = done, role = Role.Checkbox, onValueChange = { onClick() })
+            .semantics { contentDescription = label },
         contentAlignment = Alignment.Center,
     ) {
-        if (done) {
-            Icon(Icons.Filled.Check, contentDescription = "Mark not done", tint = MaterialTheme.colorScheme.onPrimary, modifier = Modifier.size(16.dp))
-        }
-    }
-}
-
-/** Small bento tile: a label over a big number. */
-@Composable
-fun StatTile(label: String, value: String, modifier: Modifier = Modifier, accent: Boolean = false) {
-    Surface(
-        shape = MaterialTheme.shapes.medium,
-        color = MaterialTheme.colorScheme.surfaceContainer,
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-        modifier = modifier,
-    ) {
-        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            Text(
-                label.uppercase(),
-                style = MaterialTheme.typography.labelMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-            Text(
-                value,
-                style = MaterialTheme.typography.headlineLarge,
-                color = if (accent) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
-            )
-        }
-    }
-}
-
-/** Wide bento tile showing how much of today's list is finished. */
-@Composable
-fun ProgressTile(done: Int, total: Int, modifier: Modifier = Modifier) {
-    val fraction = if (total == 0) 0f else done.toFloat() / total
-    Surface(
-        shape = MaterialTheme.shapes.medium,
-        color = MaterialTheme.colorScheme.surfaceContainer,
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-        modifier = modifier.fillMaxWidth(),
-    ) {
-        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            Text(
-                "TODAY'S PROGRESS",
-                style = MaterialTheme.typography.labelMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-            Row(verticalAlignment = Alignment.Bottom) {
-                Text(
-                    "$done",
-                    style = MaterialTheme.typography.headlineLarge,
-                    color = MaterialTheme.colorScheme.primary,
-                )
-                Text(
-                    " / $total done",
-                    style = MaterialTheme.typography.bodyLarge,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.padding(bottom = 4.dp),
-                )
-            }
-            LinearProgressIndicator(
-                progress = { fraction },
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(6.dp)
-                    .clip(CircleShape),
-                color = MaterialTheme.colorScheme.primary,
-                trackColor = MaterialTheme.colorScheme.outlineVariant,
-                strokeCap = androidx.compose.ui.graphics.StrokeCap.Round,
-                gapSize = 0.dp,
-                drawStopIndicator = {},
-            )
+        Box(
+            Modifier
+                .size(22.dp)
+                .clip(CircleShape)
+                .then(
+                    if (done) Modifier.background(MaterialTheme.colorScheme.primary)
+                    else Modifier.border(1.5.dp, MaterialTheme.colorScheme.outline, CircleShape)
+                ),
+            contentAlignment = Alignment.Center,
+        ) {
+            if (done) Icon(Icons.Filled.Check, contentDescription = null, tint = MaterialTheme.colorScheme.onPrimary, modifier = Modifier.size(16.dp))
         }
     }
 }
@@ -173,22 +120,10 @@ fun TaskRow(
     showDue: Boolean = true,
     trailing: @Composable (() -> Unit)? = null,
 ) {
-    Surface(
-        shape = MaterialTheme.shapes.medium,
-        color = MaterialTheme.colorScheme.surfaceContainer,
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(vertical = 4.dp)
-            .clip(MaterialTheme.shapes.medium)
-            .clickable(onClick = onClick),
-    ) {
-        Row(
-            modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            CheckCircle(done = task.isDone, onClick = onToggle)
-            Spacer(Modifier.width(14.dp))
+    Column(Modifier.fillMaxWidth().clickable(onClick = onClick)) {
+        Row(Modifier.padding(vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+            CheckCircle(done = task.isDone, label = task.title, onClick = onToggle)
+            Spacer(Modifier.width(8.dp))
             Column(Modifier.weight(1f)) {
                 Text(
                     task.title,
@@ -215,12 +150,14 @@ fun TaskRow(
                 Box(
                     Modifier
                         .padding(start = 8.dp)
-                        .size(width = 8.dp, height = 8.dp)
+                        .size(8.dp)
                         .clip(CircleShape)
                         .background(pc)
+                        .semantics { contentDescription = "${priorityLabel(task.priority)} priority" }
                 )
             }
             trailing?.invoke()
         }
+        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
     }
 }

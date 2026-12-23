@@ -4,14 +4,14 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <!-- mint sun glowing over a horizon -->
+    <!-- amber sun over a horizon -->
     <path
-        android:fillColor="#FF7CF2CF"
+        android:fillColor="#FFF5B54A"
         android:pathData="M36,64a18,18 0,0 1,36 0z" />
     <path
         android:fillColor="#FFF2F4F3"
         android:pathData="M28,68h52v3h-52z" />
     <path
-        android:fillColor="#667CF2CF"
+        android:fillColor="#66F5B54A"
         android:pathData="M38,75h32v3h-32z" />
 </vector>

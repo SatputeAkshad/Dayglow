@@ -24,15 +24,6 @@ fun dayLabel(day: Long, today: Long): String = when (day - today) {
 
 fun headerDate(day: Long): String = LocalDate.ofEpochDay(day).format(headerFormat)
 
-fun greeting(): String {
-    val hour = java.time.LocalTime.now().hour
-    return when {
-        hour < 12 -> "Good morning"
-        hour < 17 -> "Good afternoon"
-        else -> "Good evening"
-    }
-}
-
 fun priorityLabel(p: Int): String = when (p) {
     Priority.HIGH -> "High"
     Priority.MEDIUM -> "Medium"

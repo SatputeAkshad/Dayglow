@@ -35,6 +35,11 @@ import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.unit.dp
 import com.daytoday.dayglow.data.DailyReview
 import com.daytoday.dayglow.data.Task
+import com.daytoday.dayglow.data.Water
+import com.daytoday.dayglow.reminder.canNotify
+import com.daytoday.dayglow.reminder.nextSlot
+import androidx.compose.ui.platform.LocalContext
+import java.time.LocalDateTime
 
 private val ListPadding = PaddingValues(start = 20.dp, end = 20.dp, bottom = 96.dp)
 
@@ -48,14 +53,16 @@ private val openTaskOrder = compareByDescending<Task> { it.priority }
 fun TodayScreen(
     tasks: List<Task>,
     today: Long,
+    now: LocalDateTime,
+    water: Water,
     onToggle: (Task) -> Unit,
     onEdit: (Task) -> Unit,
     onQuickAdd: (String) -> Unit,
+    onDrink: (Int) -> Unit,
+    onSetGoal: (Int) -> Unit,
 ) {
     // Everything open that is due today or earlier, most important first.
     val actionable = tasks.filter { !it.isDone && it.dueDay != null && it.dueDay <= today }.sortedWith(openTaskOrder)
-    val topThree = actionable.take(3)
-    val rest = actionable.drop(3)
     val doneToday = tasks.filter { it.isDone && it.completedAt?.let(::epochDayOf) == today }
     val undated = tasks.count { !it.isDone && it.dueDay == null }
 
@@ -66,7 +73,30 @@ fun TodayScreen(
     }
 
     LazyColumn(Modifier.fillMaxSize(), contentPadding = ListPadding) {
-        item { ScreenTitle(title = greeting(), subtitle = headerDate(today)) }
+        item {
+            val left = actionable.size
+            Column(Modifier.padding(top = 24.dp, bottom = 8.dp)) {
+                Text(headerDate(today), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(
+                    when {
+                        left > 0 -> "$left thing${if (left == 1) "" else "s"} left today"
+                        doneToday.isNotEmpty() -> "All done for today"
+                        else -> "A clear day"
+                    },
+                    style = MaterialTheme.typography.headlineLarge,
+                )
+            }
+            SunArc(now, actionable + doneToday)
+            val context = LocalContext.current
+            val reminderLine = when {
+                water.reached -> "Goal reached"
+                !canNotify(context) -> "Notifications are off"
+                else -> nextSlot(now).let {
+                    "Next reminder ${if (it.toLocalDate() == now.toLocalDate()) "" else "tomorrow "}${it.hour}:00"
+                }
+            }
+            WaterPool(water, reminderLine, onDrink, onSetGoal)
+        }
         item {
             OutlinedTextField(
                 value = draft,
@@ -90,43 +120,14 @@ fun TodayScreen(
             )
         }
 
-        item {
-            val overdueCount = actionable.count { it.dueDay!! < today }
-            Column(
-                Modifier.padding(top = 14.dp),
-                verticalArrangement = Arrangement.spacedBy(10.dp),
-            ) {
-                ProgressTile(done = doneToday.size, total = doneToday.size + actionable.size)
-                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                    StatTile("Still due", "${actionable.size}", Modifier.weight(1f))
-                    StatTile("Overdue", "$overdueCount", Modifier.weight(1f), accent = overdueCount == 0)
-                }
-            }
-        }
-
-        if (actionable.isEmpty() && doneToday.isEmpty()) {
-            item {
-                EmptyState(
-                    title = "A clear day",
-                    body = "Nothing is due today. Add something above, or enjoy the quiet.",
-                )
-            }
-        }
-
-        if (topThree.isNotEmpty()) {
-            item { SectionHeader("Top priorities") }
-            items(topThree, key = { "top-${it.id}" }) { task ->
-                TaskRow(task, today, onToggle = { onToggle(task) }, onClick = { onEdit(task) })
-            }
-        }
-        if (rest.isNotEmpty()) {
-            item { SectionHeader("Also due") }
-            items(rest, key = { "rest-${it.id}" }) { task ->
+        if (actionable.isNotEmpty()) {
+            item { SectionHeader("To do") }
+            items(actionable, key = { "open-${it.id}" }) { task ->
                 TaskRow(task, today, onToggle = { onToggle(task) }, onClick = { onEdit(task) })
             }
         }
         if (doneToday.isNotEmpty()) {
-            item { SectionHeader("Done today · ${doneToday.size}") }
+            item { SectionHeader("Done today") }
             items(doneToday, key = { "done-${it.id}" }) { task ->
                 TaskRow(task, today, onToggle = { onToggle(task) }, onClick = { onEdit(task) }, showDue = false)
             }
@@ -219,7 +220,9 @@ fun UpcomingScreen(
             }
         }
         byDay.forEach { (day, dayTasks) ->
-            item(key = "head-$day") { SectionHeader("${dayLabel(day, today)} · ${headerDate(day)}") }
+            item(key = "head-$day") {
+                SectionHeader(if (day - today <= 1) "${dayLabel(day, today)} · ${headerDate(day)}" else headerDate(day))
+            }
             items(dayTasks.sortedWith(openTaskOrder), key = { "up-${it.id}" }) { task ->
                 TaskRow(task, today, onToggle = { onToggle(task) }, onClick = { onEdit(task) }, showDue = false)
             }

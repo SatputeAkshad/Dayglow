@@ -6,6 +6,8 @@ import androidx.lifecycle.viewModelScope
 import com.daytoday.dayglow.data.DailyReview
 import com.daytoday.dayglow.data.DayglowDatabase
 import com.daytoday.dayglow.data.Task
+import com.daytoday.dayglow.data.WaterStore
+import com.daytoday.dayglow.reminder.cancelWaterReminder
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -14,6 +16,7 @@ import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import java.time.LocalDate
+import java.time.LocalDateTime
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class DayglowViewModel(app: Application) : AndroidViewModel(app) {
@@ -29,8 +32,25 @@ class DayglowViewModel(app: Application) : AndroidViewModel(app) {
         .flatMapLatest { dao.observeReview(it) }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
+    val now = MutableStateFlow(LocalDateTime.now())
+    val water = MutableStateFlow(WaterStore.read(app, today.value))
+
+    fun drink(deltaMl: Int) {
+        refreshDay()
+        if (deltaMl > 0) cancelWaterReminder(getApplication())
+        water.value = WaterStore.add(getApplication(), today.value, deltaMl)
+    }
+
+    fun setWaterGoal(goalMl: Int) {
+        refreshDay()
+        WaterStore.setGoal(getApplication(), goalMl)
+        water.value = WaterStore.read(getApplication(), today.value)
+    }
+
     fun refreshDay() {
+        now.value = LocalDateTime.now()
         today.value = LocalDate.now().toEpochDay()
+        water.value = WaterStore.read(getApplication(), today.value)
     }
 
     fun save(task: Task) = viewModelScope.launch {

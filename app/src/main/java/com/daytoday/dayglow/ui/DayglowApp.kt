@@ -40,13 +40,16 @@ fun DayglowApp(vm: DayglowViewModel) {
     val today by vm.today.collectAsStateWithLifecycle()
     val review by vm.review.collectAsStateWithLifecycle()
 
+    val now by vm.now.collectAsStateWithLifecycle()
+    val water by vm.water.collectAsStateWithLifecycle()
+
     var tab by rememberSaveable { mutableStateOf(Tab.Today) }
     var editor by remember { mutableStateOf<EditorTarget?>(null) }
 
     Scaffold(
         containerColor = androidx.compose.material3.MaterialTheme.colorScheme.background,
         bottomBar = {
-            NavigationBar(containerColor = androidx.compose.ui.graphics.Color(0xFF0D0F11)) {
+            NavigationBar(containerColor = androidx.compose.ui.graphics.Color(0xFF111214)) {
                 Tab.entries.forEach { t ->
                     NavigationBarItem(
                         selected = tab == t,
@@ -68,10 +71,12 @@ fun DayglowApp(vm: DayglowViewModel) {
         Box(Modifier.padding(padding)) {
             when (tab) {
                 Tab.Today -> TodayScreen(
-                    tasks, today,
+                    tasks, today, now, water,
                     onToggle = vm::toggle,
                     onEdit = { editor = EditorTarget(it) },
                     onQuickAdd = vm::quickAdd,
+                    onDrink = vm::drink,
+                    onSetGoal = vm::setWaterGoal,
                 )
                 Tab.Tasks -> AllTasksScreen(tasks, today, onToggle = vm::toggle, onEdit = { editor = EditorTarget(it) })
                 Tab.Upcoming -> UpcomingScreen(tasks, today, onToggle = vm::toggle, onEdit = { editor = EditorTarget(it) })

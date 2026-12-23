@@ -1,5 +1,5 @@
 <resources>
     <style name="Theme.Dayglow" parent="android:Theme.Material.NoActionBar">
-        <item name="android:windowBackground">#FF08090B</item>
+        <item name="android:windowBackground">#FF111214</item>
     </style>
 </resources>
